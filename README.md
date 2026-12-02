@@ -1,56 +1,161 @@
-# Welcome to your Expo app 👋
+# Personal Expense Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## About the Project
 
-## Get started
+Personal Expense Tracker is a simple mobile application developed using React Native with Expo and SQLite. The application allows users to record, view, update, delete, search, and filter their daily expenses.
 
-1. Install dependencies
+This project was developed as part of Practical Tutorial 08 for the Mobile Application Development module. The main purpose of the practical was to learn how to use SQLite as local relational storage in a mobile application.
 
-   ```bash
-   npm install
-   ```
+## Features
 
-2. Start the app
+- Add a new expense
+- View saved expenses
+- Update an existing expense
+- Delete an expense
+- Search expenses by title
+- Filter expenses by category
+- Calculate the total expense amount
+- Store data locally using SQLite
+- Validate user input before saving data
 
-   ```bash
-   npx expo start
-   ```
+## Expense Categories
 
-In the output, you'll find options to open the app in a
+The application supports the following expense categories:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Food
+- Transport
+- Bills
+- Other
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Technologies Used
 
-## Get a fresh project
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+- SQLite
+- expo-sqlite
 
-When you're ready, run:
+## Database
 
-```bash
-npm run reset-project
+The application uses a local SQLite database.
+
+The `expenses` table contains the following fields:
+
+- `id` - Unique ID for each expense
+- `title` - Name or description of the expense
+- `amount` - Expense amount
+- `category` - Expense category
+- `date` - Date of the expense
+
+The application uses SQL operations such as:
+
+- `CREATE TABLE`
+- `INSERT`
+- `SELECT`
+- `UPDATE`
+- `DELETE`
+- `SUM`
+- `WHERE`
+
+## Project Structure
+
+```text
+PersonalExpeceTracker/
+│
+├── app/
+│   ├── _layout.tsx
+│   └── index.tsx
+│
+├── db/
+│   └── database.ts
+│
+├── Output_Screens/
+│
+├── README.md
+├── package.json
+└── .gitignore
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Installation
 
-### Other setup steps
+Clone the repository:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+git clone <your-repository-url>
+```
 
-## Learn more
+Move into the project directory:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+cd PersonalExpeceTracker
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Install dependencies:
 
-## Join the community
+```bash
+npm install
+```
 
-Join our community of developers creating universal apps.
+Install SQLite if required:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npx expo install expo-sqlite
+```
+
+Run the application:
+
+```bash
+npx expo start
+```
+
+To clear the Expo cache and start the application:
+
+```bash
+npx expo start --clear
+```
+
+## How the Application Works
+
+When the application starts, `SQLiteProvider` opens the SQLite database and initializes the `expenses` table if it does not already exist.
+
+When the user adds an expense, the application validates the entered title and amount and then saves the data into the SQLite database.
+
+The saved expenses are displayed in the application using a list. Users can search expenses by title and filter them by category.
+
+When an expense card is selected, the expense details are loaded into the form so the user can update the record.
+
+Users can also delete expenses. After every insert, update, or delete operation, the application reloads the data from SQLite so that the user interface stays synchronized with the database.
+
+The total expense amount is calculated using the SQL `SUM()` function.
+
+## CRUD Operations
+
+The application demonstrates the four basic CRUD operations:
+
+- **Create** - Add a new expense
+- **Read** - Display saved expenses
+- **Update** - Edit an existing expense
+- **Delete** - Remove an expense
+
+## Output Screens
+
+Application output screenshots are stored inside the `Output_Screens` folder.
+
+## Learning Outcomes
+
+By completing this project, I learned how to:
+
+- Create and initialize a SQLite database in an Expo application
+- Design a relational database table
+- Execute parameterized SQL queries
+- Insert, retrieve, update, and delete data
+- Use `WHERE` conditions for filtering
+- Use the SQL `SUM()` function
+- Connect SQLite with React Native UI components
+- Use React state to update the interface after database operations
+- Validate user inputs before saving data
+
+## Conclusion
+
+This practical provided hands-on experience with local relational data storage in a React Native mobile application. SQLite allows the application to store expense records directly on the device and access the data without requiring an internet connection.
